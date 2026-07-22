@@ -1,0 +1,40 @@
+{
+  "integrative_atlas": {
+    "description": "Mouse-only integrative atlas per project outline. GSE225948 brain samples substitute Jin/Li age-immune axes.",
+    "datasets": [
+      {
+        "id": "GSE174574",
+        "path": "data/geo/acute_stroke_scrna_zheng/extracted",
+        "format": "10x_mtx",
+        "role": "acute_landscape",
+        "default_age_group": "young_adult",
+        "default_time_days": 1,
+        "parse": {"condition": "MCAO in name -> stroke else sham"}
+      },
+      {
+        "id": "GSE233813",
+        "path": "data/geo/glial_snrna_mouse_2024/extracted",
+        "format": "10x_mtx",
+        "role": "glial_timecourse",
+        "default_age_group": "adult",
+        "parse": {"time": {"sn-sham": 0, "sn-D1": 1, "sn-D3": 3, "sn-D7": 7}}
+      },
+      {
+        "id": "GSE225948",
+        "path": "data/geo/young_aged_brain_blood_scrna/extracted",
+        "format": "csv_counts",
+        "role": "young_aged_immune_substitute",
+        "include_pattern": "Brain",
+        "exclude_pattern": "blood",
+        "metadata_suffix": "_metadata.csv.gz",
+        "counts_suffix": "_counts.csv.gz"
+      }
+    ]
+  },
+  "rat_module": {
+    "id": "GSE250245",
+    "path": "data/geo/glial_snrna_rat_2024/extracted",
+    "format": "10x_mtx",
+    "organism": "Rattus norvegicus"
+  }
+}

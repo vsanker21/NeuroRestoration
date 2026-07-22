@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "addendum_id": "COMPUTATIONAL_PRIMARY_TIER_v1",
+  "parent_osf_doi": "10.17605/OSF.IO/PVHXN",
+  "parent_integrity_hash": "70075a674c04889609465b807aab9f5110198f224524bb3f2ca07bff4f5b0925",
+  "addendum_date": "2026-05-18",
+  "facility_constraint": "computational_only_no_in_vivo",
+  "deferred_endpoint": {
+    "id": "H1_prospective",
+    "description": "Spearman per-animal scRNA RI vs composite functional recovery (rotarod + mNSS)",
+    "status": "deferred",
+    "reason": "No in-vivo animal facility; public GEO lacks per-animal behavior linked to scRNA library IDs"
+  },
+  "endpoints": {
+    "CP1": {
+      "id": "CP1",
+      "name": "Full-gene module coverage on external cohort",
+      "hypothesis": "Locked RI modules are scoreable on an independent full-transcriptome external cohort (GSE171393)",
+      "cohort": "GSE171393",
+      "criteria": {
+        "vascular_repair_min_fraction": 1.0,
+        "oligodendrocyte_lineage_min_fraction": 1.0,
+        "prorepair_immune_min_fraction": 0.7,
+        "anti_inflammatory_min_fraction": 0.6
+      },
+      "test": "module_gene_coverage",
+      "alpha": null,
+      "claim_limit": "Technical portability only; not functional recovery validation"
+    },
+    "CP2": {
+      "id": "CP2",
+      "name": "Bulk RI stroke vs control (GSE208605 Imm2)",
+      "hypothesis": "Locked bulk RI differs between stroke and control in independent bulk RNA-seq (Imm2, 21 dpi)",
+      "cohort": "GSE208605",
+      "subset": "Imm2",
+      "test": "mannwhitney_two_sided",
+      "alpha": 0.05,
+      "claim_limit": "Exploratory group difference on bulk whole-brain RNA; not scRNA RI; not behavior validation"
+    },
+    "CP3": {
+      "id": "CP3",
+      "name": "Null secondary on calendar time proxy",
+      "hypothesis": "RI is not significantly associated with calendar time among pooled atlas stroke libraries (time is not recovery)",
+      "cohort": "integrative_atlas_stroke_libraries",
+      "test": "spearman_two_sided",
+      "alpha": 0.05,
+      "expect_not_significant": true,
+      "claim_limit": "Null on time proxy; does not test functional recovery"
+    },
+    "CP4": {
+      "id": "CP4",
+      "name": "Behavior-linkage feasibility audit",
+      "hypothesis": "Systematic GEO audit documents whether per-sample behavior scores are linkable to molecular library IDs",
+      "test": "audit_process",
+      "min_series_audited": 6,
+      "behavior_linkage_required_fields": ["rotarod", "mnss", "neurological score", "behavior"],
+      "claim_limit": "Feasibility audit only; triggers Phase 3 when linkable series found"
+    }
+  },
+  "exploratory_tiers": {
+    "E1_gse208605_bulk_rotarod": {
+      "description": "If author provides GSM-linked rotarod CSV: Spearman bulk RI vs rotarod",
+      "requires_osf_amendment_note": "bulk, 21 dpi photothrombotic; not preregistered MCAO d7 scRNA primary",
+      "behavior_template": "data/author_supplementary/GSE208605_behavior_template.csv",
+      "analysis_script": "scripts/run_gse208605_behavior_correlation.py"
+    },
+    "E2_linked_scrna_behavior": {
+      "description": "If GEO series has per-GSM behavior in metadata or author CSV: Spearman scRNA RI vs behavior",
+      "requires_model_time_match_for_primary_claim": true,
+      "analysis_script": "scripts/run_linked_scrna_behavior_validation.py",
+      "config": "config/linked_scrna_behavior_cohorts.json"
+    }
+  }
+}

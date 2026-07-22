@@ -1,0 +1,11 @@
+# Minimal env for NCBI BLAST only (avoids pyreadr/zlib conflicts in neurorestoration_full).
+#   conda env create -f environment/conda_samap_blast.yml
+#   conda activate neurorestoration_samap_blast
+name: neurorestoration_samap_blast
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - python=3.11
+  - blast
+  - biopython

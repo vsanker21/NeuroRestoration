@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.DS_Store
+.idea/
+.vscode/
+
+# Inputs and large outputs (keep local)
+data/**
+!data/.gitkeep
+results/**
+!results/.gitkeep
+
+# Local caches / notebooks
+*.h5ad
+*.h5
+*.rds
+*.parquet
+.ipynb_checkpoints/

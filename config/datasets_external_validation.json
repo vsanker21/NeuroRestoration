@@ -1,0 +1,54 @@
+{
+  "description": "Independent GEO cohorts excluded from integrative atlas construction and module curation. Used only for blinded external NPI validation.",
+  "cache_root_windows": "C:/NeuroRestoration_cache",
+  "cohorts": [
+    {
+      "id": "GSE171393",
+      "path": "data/geo/gse171393_2vo_hippocampus/extracted",
+      "format": "10x_mtx",
+      "role": "external_validation_only",
+      "citation": "PMID 38180614; 2VO hippocampal scRNA-seq (sham vs ischemia)",
+      "model": "2VO",
+      "tissue": "hippocampus",
+      "organism": "Mus musculus",
+      "excluded_from_atlas": true,
+      "parse": {
+        "condition": {
+          "sham": "sham",
+          "2vo": "stroke",
+          "ischem": "stroke"
+        }
+      },
+      "default_age_group": "adult",
+      "archive": "GSE171393_RAW.tar",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171393"
+    }
+  ],
+  "preregistered_hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Ischemia (2VO) alters pseudobulk NPI versus sham in oligodendrocyte lineage cells (OPC + oligodendrocyte).",
+      "test": "mann_whitney_pseudobulk",
+      "cell_types": [
+        "opc",
+        "oligodendrocyte"
+      ],
+      "alpha": 0.05
+    },
+    {
+      "id": "H2",
+      "statement": "Module gene coverage on the external cohort is greater than or equal to HVG-atlas coverage for remyelination and angiogenesis modules.",
+      "test": "module_coverage_comparison"
+    },
+    {
+      "id": "H3",
+      "statement": "Direction of sham-minus-stroke NPI delta in external oligodendrocyte lineage matches the sign of the remyelination module score delta (internal consistency).",
+      "test": "module_npi_sign_concordance"
+    },
+    {
+      "id": "H4",
+      "statement": "Cross-cohort structural replication: mean NPI by cell type and condition correlates with discovery atlas (Spearman r > 0, exploratory).",
+      "test": "discovery_profile_correlation"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Curated ischemic stroke / cerebrovascular GWAS genes (MEGASTROKE, GWS loci; for enrichment against cell-type programs).",
+  "sources": ["Malik et al. MEGASTROKE Nat Genet 2018", "GWAS Catalog stroke traits"],
+  "risk_genes": [
+    "PITX2", "ZFHX3", "HDAC9", "ALDH2", "PMF1", "ANRIL", "CDKN2B", "CDKN2A",
+    "NINJ2", "ASAP1", "VEGFA", "APOE", "TSPAN2", "KLKB1", "FURIN", "SCL25A44", "REST",
+    "NOS3", "SH2B3", "ALDH2", "PRKCH", "COL4A1", "COL4A2", "HTRA1", "ARHGAP42",
+    "PDE3A", "ABO", "F5", "F2", "PROC", "SERPINC1", "GP1BA", "ITGA2", "ITGB3",
+    "MMP12", "CRP", "IL6R", "ACE", "AGT", "AGTR1", "CETP", "LPA", "PLG", "SORT1",
+    "TNF", "IL1B", "ICAM1", "VCAM1", "PECAM1", "CXCL12", "CXCR4", "NOTCH3", "FOXF2",
+    "BMP1", "JCAD", "CASZ1", "RNF213", "PPP1R3A", "SH3PXD2A", "LINC00520", "FES",
+    "FBXL17", "NT5C2", "SIPA1L2", "MMP13", "ADAMTS7", "PHACTR1", "RASGRP1", "BAZ1B",
+    "PLEKHG1", "TTC7B", "PMEPA1", "FHL5", "ZCAD", "ALDH2", "WNT3", "HNF1A"
+  ],
+  "protective_or_vascular_remodeling": [
+    "VEGFA", "ANGPT1", "ANGPT2", "KDR", "FLT1", "TEK", "PDGFB", "PDGFRB", "NOS3",
+    "HIF1A", "EPAS1", "CXCL12", "CXCR4", "NOTCH1", "DLL4", "TGFBR1", "TGFBR2"
+  ]
+}

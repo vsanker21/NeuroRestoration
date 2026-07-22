@@ -1,0 +1,25 @@
+{
+  "description": "Cohorts eligible for Phase 3 linked scRNA+behavior validation when behavior_linkable=true",
+  "minimum_stroke_samples_for_correlation": 8,
+  "cohorts": [
+    {
+      "gse_id": "GSE208605",
+      "data_type": "bulk",
+      "behavior_csv": "data/author_supplementary/GSE208605_behavior.csv",
+      "behavior_template": "data/author_supplementary/GSE208605_behavior_template.csv",
+      "ri_tier": "bulk",
+      "model": "photothrombotic_immunodeficient",
+      "timepoint_days": 21,
+      "matches_preregistered_primary": false,
+      "match_notes": "Bulk whole-brain at 21 dpi; not MCAO d7 scRNA per-animal RI"
+    }
+  ],
+  "scrna_cohorts_pending_discovery": [],
+  "behavior_column_priority": [
+    "rotarod_d7_sec",
+    "rotarod_latency_d7_sec",
+    "composite_recovery_score",
+    "rotarod_d21_sec",
+    "rotarod_ratio_d7_sham"
+  ]
+}

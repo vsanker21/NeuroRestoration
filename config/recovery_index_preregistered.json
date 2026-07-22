@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "locked_date": "2026-05-23",
+  "title": "Recovery Index (RI) — preregistered definition",
+  "status": "LOCKED — do not change genes or weights after experimental data collection begins",
+  "rationale": "RI is defined a priori from published stroke recovery biology (vascular remodeling, oligodendrocyte lineage, pro-repair immunity). It is distinct from the exploratory NPI used in the integrative atlas. Primary validation requires a functional recovery covariate measured per animal, not calendar time post-stroke.",
+  "literature_anchors": [
+    "Iadecola & Anrather 2011 (vascular/inflammatory remodeling after stroke)",
+    "McDonald & Sadowski 2003; Zhang et al. remyelination OPC programs",
+    "Lloyd & Mirnics 2019; Hammond et al. 2019 microglia repair-associated states",
+    "Carmichael et al. 2017; Wahl & Agoston 2013 functional recovery endpoints"
+  ],
+  "modules": {
+    "vascular_repair": [
+      "Kdr", "Flt1", "Tek", "Angpt1", "Cldn5", "Pecam1", "Emcn", "Klf2", "Eng", "Nrp1"
+    ],
+    "oligodendrocyte_lineage": [
+      "Pdgfra", "Sox10", "Olig2", "Mbp", "Mog", "Plp1", "Cnp", "Opalin", "Mag"
+    ],
+    "prorepair_immune": [
+      "Trem2", "Apoe", "Arg1", "Chil3", "Cd163", "Mrc1", "Il10", "Tgfb1", "Cx3cr1", "P2ry12"
+    ],
+    "anti_inflammatory": [
+      "Il10", "Il1rn", "Cd274", "Socs3", "Mrc1"
+    ]
+  },
+  "module_weights_default": {
+    "vascular_repair": 0.30,
+    "oligodendrocyte_lineage": 0.30,
+    "prorepair_immune": 0.25,
+    "anti_inflammatory": 0.15
+  },
+  "cell_type_weights": {
+    "endothelial": {
+      "vascular_repair": 0.55,
+      "oligodendrocyte_lineage": 0.10,
+      "prorepair_immune": 0.20,
+      "anti_inflammatory": 0.15
+    },
+    "opc": {
+      "vascular_repair": 0.10,
+      "oligodendrocyte_lineage": 0.55,
+      "prorepair_immune": 0.20,
+      "anti_inflammatory": 0.15
+    },
+    "oligodendrocyte": {
+      "vascular_repair": 0.05,
+      "oligodendrocyte_lineage": 0.60,
+      "prorepair_immune": 0.20,
+      "anti_inflammatory": 0.15
+    },
+    "microglia": {
+      "vascular_repair": 0.15,
+      "oligodendrocyte_lineage": 0.10,
+      "prorepair_immune": 0.50,
+      "anti_inflammatory": 0.25
+    },
+    "macrophage": {
+      "vascular_repair": 0.15,
+      "oligodendrocyte_lineage": 0.05,
+      "prorepair_immune": 0.55,
+      "anti_inflammatory": 0.25
+    },
+    "astrocyte": {
+      "vascular_repair": 0.20,
+      "oligodendrocyte_lineage": 0.20,
+      "prorepair_immune": 0.35,
+      "anti_inflammatory": 0.25
+    },
+    "default": {
+      "vascular_repair": 0.25,
+      "oligodendrocyte_lineage": 0.25,
+      "prorepair_immune": 0.30,
+      "anti_inflammatory": 0.20
+    }
+  },
+  "primary_analysis": {
+    "endpoint_type": "functional_recovery_correlation",
+    "description": "Spearman correlation between per-animal Recovery Index and a pre-specified functional recovery score.",
+    "recovery_covariate": {
+      "name": "composite_recovery_score",
+      "definition": "Mean of z-scored assays: (1) rotarod latency day7 / sham baseline, (2) inverted mNSS change day7 vs day0, (3) optional cylinder test asymmetry. Higher = better recovery. Assays measured blinded to molecular data.",
+      "minimum_assays": 2,
+      "primary_timepoint_days": 7,
+      "acceptable_range_days": [5, 10]
+    },
+    "ri_aggregation": {
+      "level": "animal",
+      "cell_types_included": ["endothelial", "microglia", "opc", "oligodendrocyte"],
+      "method": "mean of per-cell RI within each cell type, then unweighted mean across included cell types per animal",
+      "tissue": "ipsilateral hemisphere or FACS-enriched vascular+glial fraction matching scRNA library"
+    },
+    "statistical_test": {
+      "test": "spearman_correlation",
+      "alpha": 0.05,
+      "two_sided": true,
+      "null_hypothesis": "rho <= 0",
+      "alternative": "greater",
+      "note": "One-sided inference acceptable if preregistered before unblinding; default two-sided for OSF."
+    },
+    "power": {
+      "target_power": 0.8,
+      "alpha": 0.05,
+      "effect_sizes_to_plan": [0.5, 0.6, 0.7]
+    }
+  },
+  "secondary_analyses": [
+    {
+      "id": "S1",
+      "description": "RI vs time_days in GSE233813 (discovery atlas) — exploratory only; calendar time is not functional recovery",
+      "cohorts": ["GSE233813"],
+      "not_primary_endpoint": true
+    },
+    {
+      "id": "S2",
+      "description": "RI on external GEO GSE171393 without behavior — module coverage and profile only",
+      "cohorts": ["GSE171393"],
+      "not_primary_endpoint": true
+    }
+  ],
+  "forbidden_after_lock": [
+    "Tuning module genes or weights using experimental RI outcomes",
+    "Adding/removing cell types in primary aggregation based on experimental results",
+    "Switching to stroke-vs-sham as primary endpoint"
+  ],
+  "experimental_design_minimum": {
+    "model": "transient or permanent MCAO (must be fixed in lab protocol before analysis)",
+    "n_per_group_primary": "see results/recovery_index_preregistration/power_analysis.csv",
+    "recommended_groups": ["sham", "stroke_d7", "stroke_d14"],
+    "biological_replicates_minimum": 8,
+    "scRNA_cells_minimum_per_animal": 3000,
+    "behavior_blinding": "required"
+  }
+}

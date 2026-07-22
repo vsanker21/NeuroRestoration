@@ -1,0 +1,14 @@
+{
+  "cohort_id": "PUBLIC_COMPUTATIONAL_RI_VALIDATION",
+  "description": "Accurate public GEO validation \u2014 see scripts/run_public_validation_accurate.py",
+  "behavior_source": "none_on_public_geo",
+  "interpretation_warning": "Public GEO lacks per-animal rotarod/mNSS linked to scRNA. Do NOT use literature kinetic proxies as primary validation. Run run_public_validation_accurate.py for defensible secondary analyses.",
+  "deprecated_proxy_mode": true,
+  "atlas_h5ad": "results/mouse_atlas/mouse_integrated_atlas.h5ad",
+  "include_datasets": [
+    "GSE174574",
+    "GSE233813",
+    "GSE225948"
+  ],
+  "accurate_pipeline": "scripts/run_public_validation_accurate.py"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "GSE250245",
+  "path": "data/geo/glial_snrna_rat_2024/extracted",
+  "format": "10x_mtx",
+  "organism": "Rattus norvegicus",
+  "citation": "Bormann et al., Nat Commun 2024; 48 h post-pMCAO glial snRNA-seq",
+  "parse": {
+    "condition": {
+      "Sham": "sham",
+      "mMCAO": "stroke_moderate",
+      "sMCAO": "stroke_severe"
+    },
+    "hemisphere": {
+      "ipsi": "ipsilateral",
+      "contra": "contralateral"
+    },
+    "time_days": 2
+  },
+  "allowed_cell_types": ["astrocyte", "opc", "oligodendrocyte", "microglia", "neuron"]
+}

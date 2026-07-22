@@ -1,0 +1,24 @@
+# CellOracle stack: numpy 1.26.x + velocyto from bioconda (pip velocyto build is fragile).
+#
+#   conda env create -f environment/conda_celloracle_linux.yml
+#   conda activate neurorestoration_celloracle
+#
+name: neurorestoration_celloracle
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - numpy=1.26.4
+  - scipy
+  - pandas=1.5.3
+  - matplotlib>=3.5,<3.7
+  - numba
+  - h5py
+  - cython
+  - pysam
+  - velocyto.py>=0.17
+  - pip
+  - pip:
+      - setuptools==69.5.1
+      - celloracle>=0.20.0

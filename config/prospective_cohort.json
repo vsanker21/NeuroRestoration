@@ -1,0 +1,29 @@
+{
+  "cohort_id": "PROSPECTIVE_RI_VALIDATION",
+  "description": "De novo in-vivo MCAO cohort for preregistered RI vs functional recovery (not in integrative atlas)",
+  "dataset_label": "PROSPECTIVE_RI_VALIDATION",
+  "paths": {
+    "behavior_csv": "data/prospective_cohort/behavior.csv",
+    "scrna_h5ad": "C:/NeuroRestoration_cache/prospective_cohort/scrna_integrated.h5ad",
+    "raw_10x_dir": "data/prospective_cohort/raw",
+    "enrollment_log": "data/prospective_cohort/enrollment_log.csv",
+    "lock_record": "preregistration/LOCK_RECORD.json"
+  },
+  "osf_preregistration_doi": "10.17605/OSF.IO/PVHXN",
+  "osf_url": "https://osf.io/pvhxn",
+  "enrollment": {
+    "target_n_stroke_primary": 20,
+    "recommended_n_sham": 8,
+    "molecular_timepoint_days": 7,
+    "acceptable_molecular_window_days": [5, 10],
+    "behavior_timepoints_days": [0, 7],
+    "assays": ["rotarod", "mnss", "cylinder_optional"],
+    "scrna_minimum_cells_per_animal": 3000,
+    "tissue": "ipsilateral_hemisphere"
+  },
+  "qc_gates": {
+    "min_stroke_paired_for_primary": 8,
+    "min_cell_types_for_ri": 2,
+    "min_cells_per_cell_type": 10
+  }
+}

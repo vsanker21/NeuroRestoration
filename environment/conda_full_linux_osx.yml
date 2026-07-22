@@ -1,0 +1,52 @@
+# Primary full stack: SAMap (PyPI sc-samap), Milo/pertpy + PyDESeq2, petsc4py, CellRank, etc.
+# Linux / macOS / WSL2 only (not Windows native pip).
+#
+#   bash scripts/setup_wsl_conda_full.sh
+#   conda activate neurorestoration_full
+#
+# Notes:
+# - Current SAMap is PyPI `sc-samap` (import name: samap). Legacy conda `samap` is Python<3.8 only.
+# - petsc4py / slepc4py: conda-forge binaries.
+# - Native CellOracle cannot share this env: PyPI celloracle pins numpy==1.26.4 while pydeseq2>=0.5
+#   needs numpy>=2. Use `environment/conda_celloracle_linux.yml` → env `neurorestoration_celloracle`.
+#
+name: neurorestoration_full
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - scanpy>=1.10
+  - anndata
+  - harmonypy
+  - h5py
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - scikit-learn
+  - gseapy
+  - petsc4py
+  - slepc4py
+  - pyreadr
+  - pybedtools
+  - bedtools
+  - hdf5
+  - r-base
+  - rpy2
+  - bioconductor-edger
+  - blast
+  - biopython
+  - pip
+  - pip:
+      - sc-samap>=3.0.1
+      - "pertpy[de]>=0.7"
+      - pydeseq2>=0.5.4
+      - cellrank>=2.0.7
+      - palantir>=1.4.4
+      - muon>=0.1.7
+      - mofax>=0.3.7
+      - mofapy2>=0.7.0
+      - scvi-tools>=1.4.2
+      - liana>=1.7.1
+      - decoupler>=2.1.6

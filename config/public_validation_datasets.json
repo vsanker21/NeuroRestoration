@@ -1,0 +1,77 @@
+{
+  "description": "Public datasets for RI validation \u2014 accession catalog",
+  "cache_note": "Large files use C:/NeuroRestoration_cache via datasets_external_validation.json",
+  "primary_endpoint_feasibility": "No public GEO series provides per-animal rotarod+mNSS linked to scRNA library IDs at n>=8. Primary OSF endpoint requires de novo in-vivo cohort.",
+  "datasets": [
+    {
+      "id": "GSE174574",
+      "role": "integrative_atlas",
+      "behavior_in_geo": false,
+      "time_variation": false,
+      "notes": "6 libraries, 24h post-MCAO only"
+    },
+    {
+      "id": "GSE233813",
+      "role": "preregistered_secondary_S1",
+      "behavior_in_geo": false,
+      "time_variation": true,
+      "notes": "Glial snRNA sham + stroke d1/d3/d7 \u2014 calendar time only"
+    },
+    {
+      "id": "GSE225948",
+      "role": "integrative_atlas",
+      "behavior_in_geo": false,
+      "time_variation": true,
+      "notes": "Brain immune scRNA d2/d14; no rotarod in GEO metadata"
+    },
+    {
+      "id": "GSE171393",
+      "role": "preregistered_secondary_S2",
+      "behavior_in_geo": false,
+      "time_variation": false,
+      "notes": "External 2VO hippocampus validation cohort"
+    },
+    {
+      "id": "GSE275939",
+      "role": "supplementary_timecourse",
+      "behavior_in_geo": false,
+      "time_variation": true,
+      "notes": "SVZ NSPC/microglia photothrombotic stroke d1/d7; no behavior scores"
+    },
+    {
+      "id": "GSE208605",
+      "role": "behavior_reference_bulk_only",
+      "behavior_in_geo": false,
+      "time_variation": false,
+      "notes": "Bulk RNA 21dpi; rotarod in paper but not linked per-sample in GEO \u2014 not combinable with scRNA RI"
+    }
+  ],
+  "atlas_datasets": [
+    "GSE174574",
+    "GSE233813",
+    "GSE225948"
+  ],
+  "analysis_outputs": "results/public_validation",
+  "geo_accessions": [
+    {
+      "id": "GSE275939",
+      "name": "svz_stroke_scrna_2024",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE275939",
+      "archive": null,
+      "supplementary_only": true,
+      "supplementary_files": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE275nnn/GSE275939/suppl/GSE275939_metadata.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE275nnn/GSE275939/suppl/GSE275939_svz_mat.mtx.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE275nnn/GSE275939/suppl/GSE275939_genes.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE275nnn/GSE275939/suppl/GSE275939_barcodes.tsv.gz"
+      ]
+    },
+    {
+      "id": "GSE208605",
+      "name": "immunodeficient_stroke_bulk",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE208605",
+      "archive": "GSE208605_RAW.tar",
+      "optional": true
+    }
+  ]
+}

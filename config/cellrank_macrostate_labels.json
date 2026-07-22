@@ -1,0 +1,17 @@
+{
+  "description": "Neutral, marker-informed labels for CellRank GPCCA macrostates (dominant fate probability assignment). Not functional fate names.",
+  "endothelial": {
+    "0": "immune_adhesion_enriched",
+    "1": "ribosomal_translational_high",
+    "2": "angiogenic_capillary_enriched",
+    "3": "myeloid_phagocytic_like",
+    "4": "BBB_transporter_enriched"
+  },
+  "opc": {
+    "1": "metabolic_mitochondrial_high",
+    "2": "cytoskeletal_proliferative",
+    "3": "scaffold_signaling_high",
+    "4": "synaptic_neuronal_interaction"
+  },
+  "forbidden_terms": ["restorative", "repair", "restoration_fate", "terminal_repair"]
+}

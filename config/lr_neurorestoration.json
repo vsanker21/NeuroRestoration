@@ -1,0 +1,22 @@
+{
+  "description": "Stroke neurorestoration ligand-receptor axes (CellChatDB / literature); used to highlight LIANA hits.",
+  "focus_interactions": [
+    ["Vegfa", "Kdr"],
+    ["Vegfa", "Flt1"],
+    ["Angpt1", "Tek"],
+    ["Angpt2", "Tek"],
+    ["Pdgfa", "Pdgfrb"],
+    ["Pdgfb", "Pdgfrb"],
+    ["Csf1", "Csf1r"],
+    ["Cx3cl1", "Cx3cr1"],
+    ["Tgfb1", "Tgfbr1"],
+    ["Tgfb1", "Tgfbr2"],
+    ["Il10", "Il10ra"],
+    ["Spp1", "Cd44"],
+    ["Sema3a", "Nrp1"],
+    ["Dll4", "Notch1"],
+    ["Jag1", "Notch1"],
+    ["Apoe", "Lrp1"],
+    ["Bdnf", "Ntrk2"]
+  ]
+}
