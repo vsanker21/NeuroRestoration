@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from urllib.request import urlretrieve
 
 import numpy as np
 import pandas as pd
@@ -17,9 +16,6 @@ MOUSE_RDS = NICHENET_DIR / "ligand_target_matrix_mouse.rds"
 # Legacy paths (human matrix from Zenodo 3260758 — do not use for mouse scRNA-seq)
 LEGACY_PARQUET = NICHENET_DIR / "ligand_target_matrix.parquet"
 LEGACY_RDS = NICHENET_DIR / "ligand_target_matrix.rds"
-MOUSE_RDS_URL = (
-    "https://zenodo.org/records/7074291/files/ligand_target_matrix_nsga2r_final_mouse.rds"
-)
 
 
 def _read_rds(path: Path, cache_parquet: Path | None = None) -> pd.DataFrame | None:
@@ -67,21 +63,13 @@ def _ensure_nichenet_matrices() -> tuple[pd.DataFrame, pd.DataFrame | None]:
     """
     Return (ligand_target_matrix, optional_lr_matrix).
 
-    Priority: Parquet (fast) → official RDS via pyreadr → legacy CSV URL → minimal fallback.
+    Priority: local Parquet, then local RDS, then a minimal fallback from the ligand–receptor table.
+    Place the NicheNet prior matrices under data/nichenet_prior/.
     """
     NICHENET_DIR.mkdir(parents=True, exist_ok=True)
     lt = _load_ligand_target_mouse()
     if lt is not None:
         return lt, None
-
-    if not MOUSE_RDS.exists():
-        try:
-            urlretrieve(MOUSE_RDS_URL, MOUSE_RDS)
-            lt = _read_rds(MOUSE_RDS, MOUSE_PARQUET)
-            if lt is not None:
-                return lt, None
-        except Exception:
-            pass
     return _fallback_prior()
 
 

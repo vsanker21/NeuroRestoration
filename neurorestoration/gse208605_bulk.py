@@ -18,7 +18,7 @@ from .recovery_index import load_recovery_index_config
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "public_validation" / "GSE208605_bulk"
-LOCAL_INPUT = Path.home() / "Downloads"
+LOCAL_INPUT = ROOT / "data" / "gse208605"
 
 
 def _cohort_dir() -> Path:
@@ -26,7 +26,7 @@ def _cohort_dir() -> Path:
 
 
 def ingest_from_local() -> Path | None:
-    """Copy GSE208605_RAW.tar or extracted counts from a local home folder if present."""
+    """Copy GSE208605 count files from data/gse208605 if present."""
     dest = _cohort_dir()
     dest.mkdir(parents=True, exist_ok=True)
     copied = False
@@ -61,10 +61,9 @@ def ingest_from_local() -> Path | None:
 def _ensure_soft(dest: Path) -> Path:
     soft = dest / "GSE208605_family.soft.gz"
     if not soft.exists():
-        import urllib.request
-
-        url = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208605/soft/GSE208605_family.soft.gz"
-        urllib.request.urlretrieve(url, soft)
+        raise FileNotFoundError(
+            f"Place GSE208605_family.soft.gz under {dest} before running this analysis."
+        )
     return soft
 
 

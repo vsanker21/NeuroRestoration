@@ -1,0 +1,57 @@
+{
+  "atlas_cells": 154559,
+  "atlas_libraries": 28,
+  "gse233813_library_mean_npi": {
+    "sham": 0.021,
+    "day1": 0.028,
+    "day3": 0.048,
+    "day7": 0.066
+  },
+  "microglia_mean_npi_after_oligo_caveat": 0.325,
+  "young_adult_microglia_npi": {
+    "sham": 0.475,
+    "stroke": 0.357
+  },
+  "immune_module_null_sham_inclusive": {
+    "rho": 0.107,
+    "null_95": 0.036
+  },
+  "immune_module_stroke_only": {
+    "rho": 0.064,
+    "null_95": 0.073
+  },
+  "rat_severe_all_cell_npi": 0.061,
+  "rat_neuron_fraction": {
+    "sham": 0.868,
+    "severe": 0.598
+  },
+  "rat_oligo_npi": {
+    "from": 0.401,
+    "to": 0.511
+  },
+  "rat_microglia_npi": {
+    "from": 0.017,
+    "to": 0.161
+  },
+  "tgfb1_nichenet_activity": 0.069,
+  "klf2_top_links": "13/15",
+  "slco1a4_coefficient": 0.696,
+  "ri_npi_spearman": 0.82,
+  "gse171393": {
+    "cells": 16502,
+    "remyelination_genes": "15/16",
+    "rho": 0.74,
+    "p": 0.001
+  },
+  "shared_gene_check": {
+    "genes": 6100,
+    "rho": 1.0,
+    "remyelination_genes": "3/16"
+  },
+  "gse208605_imm2": {
+    "n_stroke": 9,
+    "n_control": 11,
+    "p": 0.0098
+  },
+  "mouse_rat_module_profile_permutation_p": 0.33
+}

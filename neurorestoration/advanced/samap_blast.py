@@ -131,17 +131,9 @@ def _run_blastp_pairs(
 
 
 def _fetch_uniprot_proteome_fasta(taxid: str, dest: Path) -> bool:
-    if dest.exists() and dest.stat().st_size > 1_000_000:
-        return True
-    import urllib.request
-
-    url = f"https://rest.uniprot.org/uniprotkb/stream?format=fasta&query=organism_id:{taxid}+AND+reviewed:true"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        urllib.request.urlretrieve(url, dest)  # noqa: S310
-        return dest.exists()
-    except Exception:
-        return False
+    """Use a locally placed UniProt proteome FASTA. taxid is retained for caller compatibility."""
+    del taxid
+    return dest.exists() and dest.stat().st_size > 1_000_000
 
 
 def _fasta_subset_for_genes(proteome_fasta: Path, genes: set[str], out_fasta: Path) -> int:
@@ -231,7 +223,7 @@ def build_blast_maps(
                 else:
                     blast_note = f"too_few_proteome_entries qm={n_qm} sr={n_sr} qr={n_qr} sm={n_sm}"
             else:
-                blast_note = "uniprot_fetch_failed"
+                blast_note = "uniprot_proteome_missing"
         except (FileNotFoundError, subprocess.CalledProcessError, ImportError) as exc:
             blast_ran = False
             blast_note = str(exc)

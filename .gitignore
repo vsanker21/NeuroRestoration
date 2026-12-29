@@ -12,6 +12,7 @@ data/**
 !data/.gitkeep
 results/**
 !results/.gitkeep
+!results/headline_numbers.json
 
 # Local caches / notebooks
 *.h5ad
